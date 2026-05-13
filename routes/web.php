@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Route;
 
 // Landing Page
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/tentang-kami', [LandingController::class, 'about'])->name('landing.about');
+Route::get('/galeri', [LandingController::class, 'gallery'])->name('landing.gallery');
 
 // Dashboard Routes (auth required)
 Route::middleware(['auth', 'verified'])->group(function () {

@@ -47,10 +47,10 @@
             <div>
                 <h3 class="text-sm font-semibold uppercase tracking-[0.22em] text-blue-100/80">Navigasi</h3>
                 <ul class="mt-5 space-y-3 text-sm text-blue-100/80">
-                    <li><a href="#beranda" class="transition hover:text-white">Beranda</a></li>
-                    <li><a href="#tentang-kami" class="transition hover:text-white">Tentang Kami</a></li>
-                    <li><a href="#galeri" class="transition hover:text-white">Galeri</a></li>
-                    <li><a href="#faq" class="transition hover:text-white">FAQ</a></li>
+                    <li><a href="{{ route('landing') }}" class="transition hover:text-white">Beranda</a></li>
+                    <li><a href="{{ route('landing.about') }}" class="transition hover:text-white">Tentang Kami</a></li>
+                    <li><a href="{{ route('landing.gallery') }}" class="transition hover:text-white">Galeri</a></li>
+                    <li><a href="{{ route('landing') }}#faq" class="transition hover:text-white">FAQ</a></li>
                 </ul>
             </div>
 
@@ -66,8 +66,8 @@
             <div>
                 <h3 class="text-sm font-semibold uppercase tracking-[0.22em] text-blue-100/80">Layanan</h3>
                 <ul class="mt-5 space-y-3 text-sm text-blue-100/80">
-                    <li><a href="#berita" class="transition hover:text-white">Informasi Ibadah</a></li>
-                    <li><a href="#donasi" class="transition hover:text-white">Donasi Pembangunan</a></li>
+                    <li><a href="{{ route('landing') }}#berita" class="transition hover:text-white">Informasi Ibadah</a></li>
+                    <li><a href="{{ route('landing') }}#donasi" class="transition hover:text-white">Donasi Pembangunan</a></li>
                     @auth
                         <li><a href="{{ route('dashboard') }}" class="transition hover:text-white">Dashboard Admin</a></li>
                     @else

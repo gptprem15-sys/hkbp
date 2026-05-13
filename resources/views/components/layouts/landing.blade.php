@@ -9,7 +9,7 @@
     <title>{{ config('app.name', 'HKBP Braja Emas') }} | Gereja & Pelayanan Jemaat</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=playfair-display:400,500,600,700,800|plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800,900&display=swap" rel="stylesheet" />
 
     <style>
         [x-cloak] {
@@ -17,11 +17,11 @@
         }
 
         .landing-shell {
-            font-family: "Plus Jakarta Sans", sans-serif;
+            font-family: "Inter", sans-serif;
         }
 
         .font-display {
-            font-family: "Playfair Display", serif;
+            font-family: "Inter", sans-serif;
         }
     </style>
 
