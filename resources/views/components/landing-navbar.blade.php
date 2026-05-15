@@ -7,11 +7,16 @@
     <div class="mx-auto flex h-[72px] max-w-[1260px] items-center justify-between px-4 sm:px-6 lg:px-8">
         {{-- Logo --}}
         <a href="{{ route('landing') }}" class="flex items-center gap-3 text-white">
-            <div class="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18M8 6.5h8M6.5 12h11M8 17.5h8" />
-                    <circle cx="12" cy="12" r="8.25" stroke-width="1.4" opacity="0.5" />
-                </svg>
+            @php $churchLogo = \App\Models\SiteSetting::get('church_logo'); @endphp
+            <div class="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 overflow-hidden">
+                @if($churchLogo)
+                    <img src="{{ asset('storage/' . $churchLogo) }}" alt="Logo HKBP" class="h-full w-full object-cover bg-white">
+                @else
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18M8 6.5h8M6.5 12h11M8 17.5h8" />
+                        <circle cx="12" cy="12" r="8.25" stroke-width="1.4" opacity="0.5" />
+                    </svg>
+                @endif
             </div>
             <div>
                 <p class="text-sm font-semibold leading-4">HKBP</p>
@@ -24,14 +29,15 @@
             <a href="{{ route('landing') }}" class="{{ request()->routeIs('landing') ? 'border-b-2 border-white text-white' : 'text-blue-100/90 hover:text-white' }} px-1 pb-1 text-sm font-medium transition">Beranda</a>
             <a href="{{ route('landing.about') }}" class="{{ request()->routeIs('landing.about') ? 'border-b-2 border-white text-white' : 'text-blue-100/90 hover:text-white' }} px-1 pb-1 text-sm font-medium transition">Tentang Kami</a>
             <a href="{{ route('landing.gallery') }}" class="{{ request()->routeIs('landing.gallery') ? 'border-b-2 border-white text-white' : 'text-blue-100/90 hover:text-white' }} px-1 pb-1 text-sm font-medium transition">Galeri</a>
+            <a href="{{ route('landing.posts') }}" class="{{ request()->routeIs('landing.posts') ? 'border-b-2 border-white text-white' : 'text-blue-100/90 hover:text-white' }} px-1 pb-1 text-sm font-medium transition">Berita</a>
         </div>
 
         {{-- Desktop Actions --}}
         <div class="hidden items-center gap-3 md:flex">
             @auth
-                <a href="{{ route('dashboard') }}" class="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20">
+                {{-- <a href="{{ route('dashboard') }}" class="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20">
                     Dashboard
-                </a>
+                </a> --}}
             @endauth
             <a href="{{ route('landing') }}#donasi" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#1c56ab] transition hover:bg-blue-50">
                 Berikan Bantuan
@@ -69,10 +75,11 @@
                 <a @click="mobileOpen = false" href="{{ route('landing') }}" class="rounded-xl px-4 py-3 text-sm font-medium text-white hover:bg-white/10">Beranda</a>
                 <a @click="mobileOpen = false" href="{{ route('landing.about') }}" class="rounded-xl px-4 py-3 text-sm font-medium text-white hover:bg-white/10">Tentang Kami</a>
                 <a @click="mobileOpen = false" href="{{ route('landing.gallery') }}" class="rounded-xl px-4 py-3 text-sm font-medium text-white hover:bg-white/10">Galeri</a>
+                <a @click="mobileOpen = false" href="{{ route('landing.posts') }}" class="rounded-xl px-4 py-3 text-sm font-medium text-white hover:bg-white/10">Berita</a>
                 @auth
-                    <a @click="mobileOpen = false" href="{{ route('dashboard') }}" class="mt-2 rounded-xl border border-white/20 px-4 py-3 text-center text-sm font-semibold text-white">
+                    {{-- <a @click="mobileOpen = false" href="{{ route('dashboard') }}" class="mt-2 rounded-xl border border-white/20 px-4 py-3 text-center text-sm font-semibold text-white">
                         Dashboard
-                    </a>
+                    </a> --}}
                 @else
                     <a @click="mobileOpen = false" href="{{ route('login') }}" class="mt-2 rounded-xl border border-white/20 px-4 py-3 text-center text-sm font-semibold text-white">
                         Masuk Pelayan
